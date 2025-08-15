@@ -1,0 +1,37 @@
+sudo apt-get install lsb-release curl gpg
+curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
+sudo chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis.list
+sudo apt-get update
+sudo apt-get install redis
+sudo systemctl enable redis-server
+sudo systemctl start redis-server
+redis-cli
+127.0.0.1:6379> ping
+PONG
+
+set the port number in 3 machine
+then login
+redis -cli -p 1380
+then ab hum log worker node ko master se connect karenge
+so firt we do changes in master's redis.conf
+cd /etc/redis
+vi redis.conf
+#bind   < comment this one
+protected mode no  <--- protected mode we have to do "no"
+replicaof <master ip> <master port>
+then its connect now.
+
+info replication
+config get save.
+
+we dont do replicaoff in master if we want to do worker to master
+then uncomeent replica off and put other worker ip and port.
+
+ 
+
+ 
+
+
+
+  
